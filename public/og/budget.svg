@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720" role="img" aria-label="Лист Пара">
+  <rect width="960" height="720" fill="#F7F4EE"/>
+  <rect x="40" y="40" width="880" height="640" rx="16" fill="#fff" stroke="#d7e0da"/>
+  <text x="72" y="100" font-family="Segoe UI, Arial" font-size="28" fill="#345C7D" font-weight="700">Пара</text>
+  <text x="72" y="140" font-family="Segoe UI, Arial" font-size="18" fill="#556058">Деление: пропорционально доходам · ноябрь 2025</text>
+  <rect x="72" y="170" width="380" height="120" rx="12" fill="#EEF2F0"/>
+  <text x="92" y="210" font-family="Segoe UI, Arial" font-size="16" fill="#345C7D">Доход Анны</text>
+  <text x="92" y="250" font-family="Segoe UI, Arial" font-size="36" font-weight="700" fill="#222722">80 000 ₽</text>
+  <rect x="468" y="170" width="380" height="120" rx="12" fill="#EEF2F0"/>
+  <text x="488" y="210" font-family="Segoe UI, Arial" font-size="16" fill="#345C7D">Доход Ильи</text>
+  <text x="488" y="250" font-family="Segoe UI, Arial" font-size="36" font-weight="700" fill="#222722">120 000 ₽</text>
+  <rect x="72" y="320" width="776" height="88" rx="12" fill="#F4E6D4"/>
+  <text x="92" y="370" font-family="Segoe UI, Arial" font-size="22" fill="#222722">Общие расходы 60 000 ₽ · план: Анна 24 000 · Илья 36 000</text>
+  <rect x="72" y="430" width="776" height="140" rx="12" fill="#E7EEE9"/>
+  <text x="92" y="480" font-family="Segoe UI, Arial" font-size="18" fill="#386A56" font-weight="700">Факт оплат</text>
+  <text x="92" y="520" font-family="Segoe UI, Arial" font-size="20" fill="#222722">Анна 20 000 ₽ · Илья 40 000 ₽</text>
+  <text x="92" y="560" font-family="Segoe UI, Arial" font-size="24" font-weight="700" fill="#386A56">Итог: Анна переводит Илье 4 000 ₽</text>
+</svg>

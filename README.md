@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AppScope — витрина appscope.ru
 
-## Getting Started
+Статический сайт на **Next.js App Router** (TypeScript + Tailwind). Продажа шаблона «Бюджет по полочкам» ведёт в Telegram; на сайте нет корзины, оплаты и сбора почты.
 
-First, run the development server:
+## Команды
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci
+npm run dev          # локально
+npm run build        # → папка out/
+npm run lint
+npm run check:release
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Превью сборки: `npx serve out`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Маршруты
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| URL | Страница |
+| --- | --- |
+| `/` | Главная |
+| `/budget/` | Карточка товара |
+| `/blog/` | Оглавление |
+| `/blog/<slug>/` | Статья |
+| `/privacy/` | Политика |
+| `/sitemap.xml`, `/robots.txt` | SEO |
 
-## Learn More
+## Конфиг
 
-To learn more about Next.js, take a look at the following resources:
+Публичные ссылки: `src/config/site.ts` (Zod).  
+Товар и FAQ: `src/content/product.ts`.  
+Статьи: `content/articles/*.md`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Секреты бота и выдачи — **только** в `budget-polochki/shop/.env`, не в этом репозитории.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## БД
 
-## Deploy on Vercel
+Нормализованная схема PostgreSQL: `db/schema.sql` + `db/seed.sql`.  
+Первый релиз читает контент из файлов; SQL — каноническая модель под будущую CMS.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Выкладка
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Подставить реальные `telegramBotUrl`, `demoUrl`, `supportUrl`.
+2. Заменить SVG в `public/shots/` на WebP/AVIF скрины живой таблицы.
+3. `npm run build`
+4. Залить `out/` на сервер, Nginx по образцу `deploy/nginx.appscope.ru.conf` (HTTPS + security headers).
+5. Вебмастер / Search Console → sitemap `https://appscope.ru/sitemap.xml`.
+
+## Gitflow
+
+См. [GITFLOW.md](./GITFLOW.md). Ветки: `main`, `develop`, `feature/*`.
+
+## Безопасность
+
+См. [SECURITY.md](./SECURITY.md). CI гоняет lint, build и `npm audit`.
+
+## Чек-лист до публичной выкладки
+
+- [ ] Реальный бот и демо (только просмотр)
+- [ ] Контакт поддержки
+- [ ] Финальная политика под фактическую аналитику
+- [ ] Живые скриншоты вместо SVG-заглушек
+- [ ] `npm run build`, проверка `out/`
+- [ ] HTTPS + заголовки Nginx
+- [ ] Sitemap отправлен в Вебмастер / GSC
