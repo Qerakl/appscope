@@ -1,17 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Source_Sans_3 } from "next/font/google";
+import { Onest, Unbounded } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { absoluteUrl, site } from "@/config/site";
 import "./globals.css";
 
-const display = Manrope({
+const display = Unbounded({
   subsets: ["latin", "cyrillic"],
   variable: "--font-display",
   display: "swap",
 });
 
-const sans = Source_Sans_3({
+const sans = Onest({
   subsets: ["latin", "cyrillic"],
   variable: "--font-sans",
   display: "swap",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F7F4EE",
+  themeColor: "#E9EEF5",
   width: "device-width",
   initialScale: 1,
 };

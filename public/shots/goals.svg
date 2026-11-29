@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720">
-  <rect width="960" height="720" fill="#F7F4EE"/>
-  <rect x="40" y="40" width="880" height="640" rx="16" fill="#fff" stroke="#d7e0da"/>
-  <text x="72" y="100" font-family="Segoe UI, Arial" font-size="28" fill="#345C7D" font-weight="700">Цели</text>
-  <text x="72" y="150" font-family="Segoe UI, Arial" font-size="20" fill="#222722">Отпуск · цель 120 000 ₽ · до 01.07.2026</text>
-  <rect x="72" y="190" width="700" height="28" rx="14" fill="#e5ebe7"/>
-  <rect x="72" y="190" width="350" height="28" rx="14" fill="#386A56"/>
-  <text x="72" y="260" font-family="Segoe UI, Arial" font-size="22" font-weight="700" fill="#222722">Накоплено 60 000 ₽ · 50%</text>
-  <text x="72" y="310" font-family="Segoe UI, Arial" font-size="18" fill="#556058">Взнос в месяц ≈ 10 000 ₽</text>
-  <rect x="72" y="360" width="400" height="140" rx="12" fill="#EEF2F0"/>
-  <text x="92" y="410" font-family="Segoe UI, Arial" font-size="16" fill="#345C7D">Подушка</text>
-  <text x="92" y="460" font-family="Segoe UI, Arial" font-size="28" font-weight="700" fill="#222722">3,2 мес. расходов</text>
+  <rect width="960" height="720" fill="#E9EEF5"/>
+  <rect x="36" y="36" width="888" height="648" rx="18" fill="#fff" stroke="#C5D0DE"/>
+  <text x="72" y="110" font-family="Arial, sans-serif" font-size="28" fill="#0A7A72" font-weight="700">Цели</text>
+  <text x="72" y="158" font-family="Arial, sans-serif" font-size="20" fill="#0C1222">Отпуск · цель 120 000 ₽ · до 01.07.2026</text>
+  <rect x="72" y="196" width="720" height="28" rx="10" fill="#D7E2EF"/>
+  <rect x="72" y="196" width="360" height="28" rx="10" fill="#0A7A72"/>
+  <text x="72" y="270" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#0C1222">Накоплено 60 000 ₽ · 50%</text>
+  <text x="72" y="316" font-family="Arial, sans-serif" font-size="17" fill="#5A6578">Взнос в месяц ≈ 10 000 ₽</text>
+  <rect x="72" y="370" width="420" height="150" rx="14" fill="#E9EEF5"/>
+  <text x="92" y="420" font-family="Arial, sans-serif" font-size="15" fill="#5A6578">Подушка</text>
+  <text x="92" y="470" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#0C1222">3,2 мес. расходов</text>
 </svg>

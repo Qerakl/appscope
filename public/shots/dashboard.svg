@@ -1,22 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720">
-  <rect width="960" height="720" fill="#F7F4EE"/>
-  <rect x="40" y="40" width="880" height="640" rx="16" fill="#fff" stroke="#d7e0da"/>
-  <text x="72" y="100" font-family="Segoe UI, Arial" font-size="28" fill="#345C7D" font-weight="700">Дашборд</text>
-  <text x="72" y="140" font-family="Segoe UI, Arial" font-size="18" fill="#556058">Ноябрь 2025 · режим Пара · ₽</text>
-  <rect x="72" y="180" width="240" height="110" rx="12" fill="#EEF2F0"/>
-  <text x="92" y="220" font-family="Segoe UI, Arial" font-size="16" fill="#345C7D">Доходы</text>
-  <text x="92" y="260" font-family="Segoe UI, Arial" font-size="32" font-weight="700" fill="#222722">200 000 ₽</text>
-  <rect x="332" y="180" width="240" height="110" rx="12" fill="#EEF2F0"/>
-  <text x="352" y="220" font-family="Segoe UI, Arial" font-size="16" fill="#345C7D">Расходы</text>
-  <text x="352" y="260" font-family="Segoe UI, Arial" font-size="32" font-weight="700" fill="#222722">78 000 ₽</text>
-  <rect x="592" y="180" width="240" height="110" rx="12" fill="#E7EEE9"/>
-  <text x="612" y="220" font-family="Segoe UI, Arial" font-size="16" fill="#386A56">Свободно</text>
-  <text x="612" y="260" font-family="Segoe UI, Arial" font-size="32" font-weight="700" fill="#222722">97 000 ₽</text>
-  <text x="72" y="360" font-family="Segoe UI, Arial" font-size="18" fill="#345C7D" font-weight="700">План / факт · Продукты</text>
-  <rect x="72" y="390" width="700" height="22" rx="11" fill="#e5ebe7"/>
-  <rect x="72" y="390" width="560" height="22" rx="11" fill="#345C7D"/>
-  <text x="72" y="450" font-family="Segoe UI, Arial" font-size="16" fill="#556058">План 20 000</text>
-  <rect x="72" y="480" width="700" height="22" rx="11" fill="#e5ebe7"/>
-  <rect x="72" y="480" width="700" height="22" rx="11" fill="#8E551E"/>
-  <text x="72" y="540" font-family="Segoe UI, Arial" font-size="16" fill="#8E551E" font-weight="700">Факт 25 000 · перерасход 5 000 ₽</text>
+  <rect width="960" height="720" fill="#E9EEF5"/>
+  <rect x="36" y="36" width="888" height="648" rx="18" fill="#fff" stroke="#C5D0DE"/>
+  <text x="72" y="110" font-family="Arial, sans-serif" font-size="28" fill="#0A7A72" font-weight="700">Дашборд</text>
+  <text x="72" y="148" font-family="Arial, sans-serif" font-size="17" fill="#5A6578">Ноябрь 2025 · режим Пара · ₽</text>
+  <rect x="72" y="188" width="250" height="118" rx="14" fill="#E9EEF5"/>
+  <text x="92" y="228" font-family="Arial, sans-serif" font-size="15" fill="#5A6578">Доходы</text>
+  <text x="92" y="270" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#0C1222">200 000 ₽</text>
+  <rect x="342" y="188" width="250" height="118" rx="14" fill="#E9EEF5"/>
+  <text x="362" y="228" font-family="Arial, sans-serif" font-size="15" fill="#5A6578">Расходы</text>
+  <text x="362" y="270" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#0C1222">78 000 ₽</text>
+  <rect x="612" y="188" width="250" height="118" rx="14" fill="#0A7A72"/>
+  <text x="632" y="228" font-family="Arial, sans-serif" font-size="15" fill="#D7E2EF">Свободно</text>
+  <text x="632" y="270" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#fff">97 000 ₽</text>
+  <text x="72" y="370" font-family="Arial, sans-serif" font-size="18" fill="#0C1222" font-weight="700">План / факт · Продукты</text>
+  <rect x="72" y="400" width="720" height="22" rx="8" fill="#D7E2EF"/>
+  <rect x="72" y="400" width="560" height="22" rx="8" fill="#0A7A72"/>
+  <text x="72" y="460" font-family="Arial, sans-serif" font-size="15" fill="#5A6578">План 20 000</text>
+  <rect x="72" y="490" width="720" height="22" rx="8" fill="#D7E2EF"/>
+  <rect x="72" y="490" width="720" height="22" rx="8" fill="#FF4D2E"/>
+  <text x="72" y="550" font-family="Arial, sans-serif" font-size="16" fill="#FF4D2E" font-weight="700">Факт 25 000 · перерасход 5 000 ₽</text>
 </svg>

@@ -17,7 +17,7 @@ export function Markdown({ source }: Props) {
           return (
             <a
               href={href}
-              className="font-medium text-blue underline-offset-4 hover:underline"
+              className="font-medium text-teal underline-offset-4 hover:underline"
               {...(internal
                 ? {}
                 : { rel: "noopener noreferrer", target: "_blank" })}
@@ -32,25 +32,25 @@ export function Markdown({ source }: Props) {
         h3: ({ children }) => (
           <h3 className="mt-8 text-xl font-semibold text-ink">{children}</h3>
         ),
-        p: ({ children }) => <p className="mt-4 leading-relaxed text-ink/90">{children}</p>,
+        p: ({ children }) => <p className="mt-4 leading-relaxed text-ink/85">{children}</p>,
         ul: ({ children }) => (
-          <ul className="mt-4 list-disc space-y-2 pl-5 text-ink/90">{children}</ul>
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-ink/85">{children}</ul>
         ),
         ol: ({ children }) => (
-          <ol className="mt-4 list-decimal space-y-2 pl-5 text-ink/90">{children}</ol>
+          <ol className="mt-4 list-decimal space-y-2 pl-5 text-ink/85">{children}</ol>
         ),
         table: ({ children }) => (
-          <div className="mt-6 overflow-x-auto">
+          <div className="mt-6 overflow-x-auto rounded-xl border border-line bg-surface">
             <table className="w-full min-w-[20rem] border-collapse text-left text-sm">
               {children}
             </table>
           </div>
         ),
         th: ({ children }) => (
-          <th className="border-b border-ink/20 bg-soft/60 px-3 py-2 font-semibold">{children}</th>
+          <th className="border-b border-line bg-mist/60 px-3 py-2.5 font-semibold">{children}</th>
         ),
         td: ({ children }) => (
-          <td className="border-b border-ink/10 px-3 py-2 align-top">{children}</td>
+          <td className="border-b border-line/70 px-3 py-2.5 align-top">{children}</td>
         ),
         strong: ({ children }) => <strong className="font-semibold text-ink">{children}</strong>,
       }}

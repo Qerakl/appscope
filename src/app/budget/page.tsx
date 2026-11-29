@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BuyButton } from "@/components/BuyButton";
+import { SheetFrame } from "@/components/SheetFrame";
 import { site } from "@/config/site";
 import { product } from "@/content/product";
 import { buildMetadata } from "@/lib/seo";
@@ -22,83 +23,88 @@ export default function BudgetPage() {
 
   return (
     <div>
-      <section className="mx-auto grid max-w-6xl gap-10 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-        <div>
-          <p className="text-sm font-semibold text-green">{product.name}</p>
-          <h1 className="mt-3 font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-[2.75rem]">
+      <section className="mx-auto grid max-w-6xl gap-10 px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-14 lg:grid-cols-[1.02fr_0.98fr] lg:items-center">
+        <div className="animate-rise">
+          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-teal">
+            {product.name}
+          </p>
+          <h1 className="mt-3 font-display text-3xl font-semibold leading-[1.12] tracking-tight sm:text-4xl lg:text-[2.7rem]">
             {product.headline}
           </h1>
-          <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink/80">
+          <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">
             {product.subheadline}
           </p>
-          <p className="mt-6 text-4xl font-semibold tabular-nums">
-            {formatRub(product.priceRub)}
-            <span className="ml-3 text-base font-normal text-ink/60">
-              {product.priceLabel}
-            </span>
-          </p>
+          <div className="mt-6 flex flex-wrap items-end gap-x-4 gap-y-2">
+            <p className="font-display text-4xl font-semibold tabular-nums text-ink">
+              {formatRub(product.priceRub)}
+            </p>
+            <p className="pb-1 text-sm font-medium text-muted">{product.priceLabel}</p>
+          </div>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
             <BuyButton source="budget_hero" className="w-full sm:w-auto" />
             <a
               href={site.demoUrl}
-              className="inline-flex justify-center px-2 py-2 text-base font-medium text-blue underline-offset-4 hover:underline"
+              className="inline-flex justify-center rounded-xl px-2 py-3 text-base font-semibold text-teal hover:underline"
               rel="noopener noreferrer"
               target="_blank"
             >
               Посмотреть демо
             </a>
           </div>
-          <p className="mt-4 text-sm text-ink/55">
+          <p className="mt-4 text-sm text-muted">
             После оплаты укажете Google-почту — откроем доступ к личной копии.
           </p>
         </div>
 
-        <figure className="overflow-hidden rounded-2xl border border-ink/10 bg-card shadow-sheet">
-          <Image
-            src={hero.src}
-            alt={hero.alt}
-            width={960}
-            height={720}
-            priority
-            className="h-auto w-full"
-          />
-          <figcaption className="border-t border-ink/5 px-4 py-3 text-sm text-ink/65">
-            {hero.caption}
-          </figcaption>
-        </figure>
+        <div className="animate-rise-delay order-first lg:order-none">
+          <SheetFrame caption={hero.caption}>
+            <Image
+              src={hero.src}
+              alt={hero.alt}
+              width={960}
+              height={720}
+              priority
+              className="h-auto w-full"
+            />
+          </SheetFrame>
+        </div>
       </section>
 
-      <section className="border-y border-ink/10 bg-soft/30">
-        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-          <h2 className="font-display text-2xl font-semibold">Пример, который продаёт</h2>
-          <p className="mt-3 max-w-3xl text-ink/75">
+      <section className="border-y border-line bg-surface/80">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+          <h2 className="font-display text-2xl font-semibold sm:text-3xl">
+            Пример, который продаёт
+          </h2>
+          <p className="mt-3 max-w-3xl text-muted">
             Доходы {formatRub(ex.incomes[0])} и {formatRub(ex.incomes[1])}. Общие
             расходы {formatRub(ex.sharedExpenses)}. Пополам — по{" "}
             {formatRub(ex.halfEach)}. Пропорционально доходам —{" "}
             {formatRub(ex.proportional[0])} и {formatRub(ex.proportional[1])}.
           </p>
+
           <div className="mt-8 grid gap-4 md:grid-cols-2">
-            <div className="rounded-xl border border-ink/10 bg-card p-5">
-              <h3 className="text-sm font-semibold uppercase tracking-wide text-blue">
+            <div className="rounded-2xl border border-line bg-paper p-6">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
                 Плановый взнос 50/50
-              </h3>
-              <p className="mt-3 text-ink/80">
-                Каждый должен внести по {formatRub(ex.halfEach)}.
               </p>
-              <p className="mt-4 text-sm text-ink/60">
+              <p className="mt-3 text-lg text-ink">
+                Каждый должен внести по{" "}
+                <span className="font-display font-semibold">{formatRub(ex.halfEach)}</span>.
+              </p>
+              <p className="mt-3 text-sm text-muted">
                 Это доля по правилу, ещё не факт оплат картой.
               </p>
             </div>
-            <div className="rounded-xl border border-ink/10 bg-card p-5">
-              <h3 className="text-sm font-semibold uppercase tracking-wide text-green">
+            <div className="rounded-2xl border border-teal/25 bg-teal text-white p-6 shadow-lift">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/70">
                 Взаиморасчёт по факту
-              </h3>
-              <p className="mt-3 text-ink/80">
+              </p>
+              <p className="mt-3 text-lg">
                 Оплатили {formatRub(ex.paidFact[0])} и {formatRub(ex.paidFact[1])} —
                 первый переводит второму{" "}
-                <strong className="text-ink">{formatRub(ex.transfer)}</strong>.
+                <span className="font-display font-semibold">{formatRub(ex.transfer)}</span>.
               </p>
-              <p className="mt-4 text-sm text-ink/60">
+              <p className="mt-3 text-sm text-white/75">
                 Таблица показывает разницу между планом и тем, кто реально платил.
               </p>
             </div>
@@ -106,110 +112,106 @@ export default function BudgetPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <h2 className="font-display text-2xl font-semibold">Что внутри</h2>
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+        <h2 className="font-display text-2xl font-semibold sm:text-3xl">Что внутри</h2>
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2">
           {product.features.map((feature) => (
             <li
               key={feature.title}
-              className="rounded-xl border border-ink/10 bg-card/90 p-5"
+              className="rounded-2xl border border-line bg-surface p-6 transition hover:shadow-lift"
             >
               <h3 className="font-display text-lg font-semibold">{feature.title}</h3>
-              <p className="mt-2 text-ink/75">{feature.body}</p>
+              <p className="mt-2 leading-relaxed text-muted">{feature.body}</p>
             </li>
           ))}
         </ul>
 
-        <h3 className="mt-12 font-display text-xl font-semibold">Скриншоты</h3>
+        <h3 className="mt-14 font-display text-xl font-semibold sm:text-2xl">Скриншоты</h3>
         <ul className="mt-6 grid gap-6 sm:grid-cols-2">
           {product.shots.map((shot) => (
             <li key={shot.src}>
               <a
                 href={shot.src}
-                className="group block overflow-hidden rounded-xl border border-ink/10 bg-card shadow-sm transition hover:shadow-sheet"
+                className="group block transition hover:-translate-y-0.5"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <Image
-                  src={shot.src}
-                  alt={shot.alt}
-                  width={800}
-                  height={600}
-                  className="h-auto w-full"
-                />
-                <p className="border-t border-ink/5 px-4 py-3 text-sm text-ink/70 group-hover:text-ink">
-                  {shot.caption}
-                </p>
+                <SheetFrame caption={shot.caption} className="transition group-hover:shadow-frame">
+                  <Image
+                    src={shot.src}
+                    alt={shot.alt}
+                    width={800}
+                    height={600}
+                    className="h-auto w-full"
+                  />
+                </SheetFrame>
               </a>
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-xs text-ink/50">
+        <p className="mt-3 text-xs text-muted">
           На кадрах вымышленные данные демо (Анна / Илья). Перед выкладкой замените
           SVG на WebP-скрины живой таблицы.
         </p>
       </section>
 
-      <section id="kak-poluchit" className="border-y border-ink/10 bg-card/60">
-        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-          <h2 className="font-display text-2xl font-semibold">Как получить</h2>
-          <p className="mt-3 max-w-3xl text-lg text-ink/80">
+      <section id="kak-poluchit" className="border-y border-line bg-night text-white">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+          <h2 className="font-display text-2xl font-semibold sm:text-3xl">Как получить</h2>
+          <p className="mt-3 max-w-3xl text-lg text-white/75">
             Откройте бота → оплатите {product.priceRub}&nbsp;₽ → укажите Google-почту →
             получите доступ к личной копии.
           </p>
-          <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {product.steps.map((step, index) => (
               <li
                 key={step}
-                className="rounded-xl border border-ink/10 bg-cream px-4 py-4"
+                className="rounded-2xl border border-white/10 bg-white/5 px-4 py-5"
               >
-                <span className="text-sm font-semibold text-green">
-                  {index + 1}.
+                <span className="font-display text-sm font-semibold text-teal">
+                  0{index + 1}
                 </span>
-                <p className="mt-1 font-medium">{step}</p>
+                <p className="mt-2 font-medium leading-snug">{step}</p>
               </li>
             ))}
           </ol>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <BuyButton source="budget_howto" />
+            <BuyButton source="budget_howto" variant="inverse" />
             <a
               href={site.supportUrl}
-              className="text-sm font-medium text-blue hover:underline"
+              className="text-sm font-medium text-white/75 hover:text-white"
               rel="noopener noreferrer"
             >
               {site.supportLabel}
             </a>
-            <Link href="/privacy/" className="text-sm text-ink/60 hover:text-ink">
+            <Link href="/privacy/" className="text-sm text-white/55 hover:text-white">
               Политика конфиденциальности
             </Link>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <h2 className="font-display text-2xl font-semibold">Вопросы</h2>
-        <dl className="mt-6 space-y-4">
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+        <h2 className="font-display text-2xl font-semibold sm:text-3xl">Вопросы</h2>
+        <dl className="mt-8 space-y-3">
           {product.faqs.map((faq) => (
             <div
               key={faq.question}
-              className="rounded-xl border border-ink/10 bg-card px-5 py-4"
+              className="rounded-2xl border border-line bg-surface px-5 py-4"
             >
               <dt className="font-semibold">{faq.question}</dt>
-              <dd className="mt-2 text-ink/75">{faq.answer}</dd>
+              <dd className="mt-2 leading-relaxed text-muted">{faq.answer}</dd>
             </div>
           ))}
         </dl>
-        <div className="mt-10 rounded-2xl bg-green px-6 py-8 text-white sm:flex sm:items-center sm:justify-between sm:gap-6">
+        <div className="mt-10 overflow-hidden rounded-3xl bg-teal px-6 py-8 text-white sm:flex sm:items-center sm:justify-between sm:gap-6 sm:px-8">
           <div>
             <p className="font-display text-2xl font-semibold">{product.name}</p>
-            <p className="mt-1 text-white/85">
+            <p className="mt-1 text-white/80">
               {formatRub(product.priceRub)} · {product.priceLabel}
             </p>
           </div>
-          <BuyButton
-            source="budget_footer"
-            className="mt-4 bg-cream text-green hover:brightness-100 sm:mt-0"
-          >
+          <BuyButton source="budget_footer" variant="inverse" className="mt-4 sm:mt-0">
             Купить в Telegram
           </BuyButton>
         </div>
