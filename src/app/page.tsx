@@ -90,7 +90,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="border-y border-line bg-surface">
+      <section className="border-t border-line bg-ink text-white">
+        <ul className="mx-auto grid max-w-6xl gap-6 px-4 py-8 sm:grid-cols-3 sm:px-6">
+          {product.outcomes.map((item) => (
+            <li key={item.value}>
+              <p className="font-display text-3xl font-semibold tracking-tight">{item.value}</p>
+              <p className="mt-1 text-sm leading-relaxed text-white/70">{item.label}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="border-b border-line bg-surface">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">

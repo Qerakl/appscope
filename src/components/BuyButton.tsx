@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { buyUrl } from "@/config/site";
+import { buyUrl, site } from "@/config/site";
 
 type Props = {
   source: string;
@@ -31,7 +31,7 @@ export function BuyButton({
       className={`inline-flex items-center justify-center rounded-xl px-5 py-3.5 text-center text-base font-semibold tracking-tight transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${variants[variant]} ${className}`}
       rel="noopener noreferrer"
     >
-      {children ?? "Купить в Telegram"}
+      {children ?? `Купить за ${site.priceRub} ₽ в Telegram`}
     </a>
   );
 }

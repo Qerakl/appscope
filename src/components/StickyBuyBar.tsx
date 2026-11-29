@@ -11,7 +11,9 @@ export function StickyBuyBar() {
           <p className="text-sm font-semibold">{site.productName}</p>
           <p className="text-xs text-muted">{site.priceRub}&nbsp;₽ · разовая оплата</p>
         </div>
-        <BuyButton source="seo_budget_sticky" className="px-4 py-2.5 text-sm" />
+        <BuyButton source="seo_budget_sticky" className="px-4 py-2.5 text-sm">
+          Купить
+        </BuyButton>
       </div>
     </div>
   );

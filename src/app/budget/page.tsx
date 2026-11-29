@@ -103,6 +103,17 @@ export default function BudgetPage() {
         </div>
       </section>
 
+      <section className="border-t border-line bg-ink text-white">
+        <ul className="mx-auto grid max-w-6xl gap-6 px-4 py-8 sm:grid-cols-3 sm:px-6">
+          {product.outcomes.map((item) => (
+            <li key={item.value}>
+              <p className="font-display text-3xl font-semibold tracking-tight">{item.value}</p>
+              <p className="mt-1 text-sm leading-relaxed text-white/70">{item.label}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section className="border-y border-line bg-surface">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
           <h2 className="font-display text-2xl font-semibold sm:text-3xl">
@@ -135,7 +146,21 @@ export default function BudgetPage() {
         </div>
       </section>
 
-      <section className="border-b border-line bg-surface/80">
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+        <h2 className="font-display text-2xl font-semibold sm:text-3xl">
+          Зачем платить, если есть бесплатные таблицы
+        </h2>
+        <ul className="mt-8 grid gap-4 md:grid-cols-3">
+          {product.whyPaid.map((item) => (
+            <li key={item.title} className="rounded-2xl border border-line bg-surface p-6">
+              <h3 className="font-display text-lg font-semibold leading-snug">{item.title}</h3>
+              <p className="mt-3 leading-relaxed text-muted">{item.body}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="border-y border-line bg-surface/80">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
           <h2 className="font-display text-2xl font-semibold sm:text-3xl">
             Тот же пример в таблице
@@ -173,6 +198,12 @@ export default function BudgetPage() {
                 перевод {formatRub(ex.transfer)}
               </div>
             </div>
+          </div>
+          <div className="mt-8 flex flex-col gap-3 rounded-2xl border border-line bg-surface p-5 sm:flex-row sm:items-center sm:justify-between">
+            <p className="font-medium">
+              Хотите такой расчёт на своих цифрах? Таблица посчитает его каждый месяц.
+            </p>
+            <BuyButton source="seo_budget_example" className="shrink-0" />
           </div>
         </div>
       </section>
@@ -262,15 +293,15 @@ export default function BudgetPage() {
             <TrustStrip tone="dark" />
           </div>
           <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {product.steps.map((step, index) => (
+            {product.afterPurchase.map((item) => (
               <li
-                key={step}
+                key={item.time}
                 className="rounded-2xl border border-white/10 bg-white/5 px-4 py-5"
               >
                 <span className="font-display text-sm font-semibold text-white/55">
-                  0{index + 1}
+                  {item.time}
                 </span>
-                <p className="mt-2 font-medium leading-snug">{step}</p>
+                <p className="mt-2 font-medium leading-snug">{item.text}</p>
               </li>
             ))}
           </ol>
@@ -324,9 +355,7 @@ export default function BudgetPage() {
               {formatRub(product.priceRub)} · без подписки · личная копия
             </p>
           </div>
-          <BuyButton source="seo_budget_footer" variant="inverse" className="mt-4 sm:mt-0">
-            Купить в Telegram
-          </BuyButton>
+          <BuyButton source="seo_budget_footer" variant="inverse" className="mt-4 sm:mt-0" />
         </div>
       </section>
 

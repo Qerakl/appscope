@@ -31,7 +31,9 @@ export function SiteHeader() {
           <BuyButton
             source="seo_header"
             className="hidden px-4 py-2.5 text-sm sm:inline-flex"
-          />
+          >
+            Купить · {site.priceRub} ₽
+          </BuyButton>
         </nav>
       </div>
     </header>
