@@ -49,9 +49,14 @@ export function absoluteUrl(path = "/"): string {
   return `${base}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
+/**
+ * Источник для аналитики в боте (как у конкурентов: YouTube / SEO / TG).
+ * Формат start: src_<channel>_<place>, например src_seo_budget_hero
+ */
 export function buyUrl(source: string): string {
+  const clean = source.replace(/[^a-zA-Z0-9_]/g, "_").slice(0, 48);
   const url = new URL(site.telegramBotUrl);
-  url.searchParams.set("start", `src_${source}`);
+  url.searchParams.set("start", `src_${clean}`);
   return url.toString();
 }
 

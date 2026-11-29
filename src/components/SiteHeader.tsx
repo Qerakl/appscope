@@ -29,7 +29,7 @@ export function SiteHeader() {
             </Link>
           ))}
           <BuyButton
-            source="header"
+            source="seo_header"
             className="hidden px-4 py-2.5 text-sm sm:inline-flex"
           />
         </nav>

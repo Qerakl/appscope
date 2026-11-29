@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { BuyButton } from "@/components/BuyButton";
 import { SheetFrame } from "@/components/SheetFrame";
+import { SplitDemo } from "@/components/SplitDemo";
 import { StickyBuyBar } from "@/components/StickyBuyBar";
 import { TrustStrip } from "@/components/TrustStrip";
 import { site } from "@/config/site";
@@ -9,9 +10,9 @@ import { product } from "@/content/product";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Бюджет для пары в Google Таблицах — Бюджет по полочкам",
+  title: "Как делить общие расходы при разных доходах — Бюджет по полочкам",
   description:
-    "Шаблон Google Таблиц за 500 ₽: общие расходы пары, личный и семейный режимы. Оплата в Telegram — личная копия на вашу Google-почту.",
+    "Google Таблица для пары за 500 ₽: доли 24 000 и 36 000 ₽, перевод 4 000 ₽ после оплат. Личная копия на вашу почту через Telegram.",
   path: "/budget/",
 });
 
@@ -25,41 +26,71 @@ export default function BudgetPage() {
 
   return (
     <div className="pb-24 md:pb-0">
-      <section className="mx-auto grid max-w-6xl gap-10 px-4 pb-10 pt-10 sm:px-6 sm:pb-14 sm:pt-14 lg:grid-cols-[1.02fr_0.98fr] lg:items-center">
+      <section className="mx-auto grid max-w-6xl gap-10 px-4 pb-10 pt-10 sm:px-6 sm:pb-14 sm:pt-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
         <div className="animate-rise">
           <p className="text-sm font-semibold uppercase tracking-[0.14em] text-muted">
-            {product.name}
+            {product.name} · {product.headline}
           </p>
-          <h1 className="mt-3 font-display text-3xl font-semibold leading-[1.12] tracking-tight sm:text-4xl lg:text-[2.7rem]">
-            {product.headline}
+          <h1 className="mt-3 font-display text-3xl font-semibold leading-[1.12] tracking-tight sm:text-4xl lg:text-[2.55rem]">
+            {product.heroQuestion}
           </h1>
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">
             {product.subheadline}
           </p>
+
+          <div className="mt-7 grid max-w-lg grid-cols-2 gap-3">
+            <div className="rounded-2xl border border-line bg-surface px-4 py-4">
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted">
+                Взнос при доходах 40/60
+              </p>
+              <p className="mt-2 font-display text-3xl font-semibold tabular-nums sm:text-4xl">
+                {formatRub(ex.proportional[0])}
+              </p>
+              <p className="mt-1 text-sm text-muted">и {formatRub(ex.proportional[1])}</p>
+            </div>
+            <div className="rounded-2xl bg-ink px-4 py-4 text-white">
+              <p className="text-xs font-semibold uppercase tracking-wide text-white/55">
+                После оплат
+              </p>
+              <p className="mt-2 font-display text-3xl font-semibold tabular-nums sm:text-4xl">
+                {formatRub(ex.transfer)}
+              </p>
+              <p className="mt-1 text-sm text-white/70">один переводит другому</p>
+            </div>
+          </div>
+
           <div className="mt-6 flex flex-wrap items-end gap-x-4 gap-y-2">
-            <p className="font-display text-4xl font-semibold tabular-nums text-ink">
+            <p className="font-display text-4xl font-semibold tabular-nums">
               {formatRub(product.priceRub)}
             </p>
-            <p className="pb-1 text-sm font-medium text-muted">{product.priceLabel}</p>
+            <p className="pb-1 text-sm font-medium text-muted">
+              {product.priceLabel} · {product.purchaseCurrencyNote}
+            </p>
           </div>
+
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <BuyButton source="budget_hero" className="w-full sm:w-auto" />
+            <BuyButton source="seo_budget_hero" className="w-full sm:w-auto" />
             <a
               href={site.demoUrl}
-              className="inline-flex justify-center rounded-xl px-2 py-3 text-base font-semibold text-ink underline-offset-4 hover:underline"
+              className="inline-flex justify-center rounded-xl px-2 py-3 text-base font-semibold underline-offset-4 hover:underline"
               rel="noopener noreferrer"
               target="_blank"
             >
-              Посмотреть демо
+              Открыть демо таблицы
             </a>
           </div>
-          <div className="mt-6">
+          <p className="mt-3 text-sm text-muted">
+            Дальше в боте: оплата → Google-почта → доступ к личной копии.{" "}
+            {product.budgetCurrencyNote}
+          </p>
+          <div className="mt-5">
             <TrustStrip />
           </div>
         </div>
 
-        <div className="animate-rise-delay order-first lg:order-none">
-          <SheetFrame caption={hero.caption}>
+        <div className="animate-rise-delay space-y-4">
+          <SplitDemo />
+          <SheetFrame caption={hero.caption} className="hidden lg:block">
             <Image
               src={hero.src}
               alt={hero.alt}
@@ -78,8 +109,8 @@ export default function BudgetPage() {
             Когда деньги вдвоём превращаются в спор
           </h2>
           <p className="mt-3 max-w-2xl text-muted">
-            Сначала вопросы, которые портят вечер. Потом одна таблица с цифрами —
-            на русском, с личным доступом после оплаты.
+            Бесплатные таблицы часто останавливаются на «записали расход». Наше отличие —
+            доли и готовый взаиморасчёт после того, как оба уже заплатили.
           </p>
           <ul className="mt-8 grid gap-3 sm:grid-cols-2">
             {product.pains.map((pain) => (
@@ -91,19 +122,28 @@ export default function BudgetPage() {
               </li>
             ))}
           </ul>
+          <p className="mt-6 text-sm">
+            Подробный разбор на пальцах — в статье{" "}
+            <Link
+              href="/blog/kak-delit-obshchie-rashody-raznye-zp/"
+              className="font-semibold underline underline-offset-4"
+            >
+              «Как делить общие расходы, если у вас разные зарплаты»
+            </Link>
+            .
+          </p>
         </div>
       </section>
 
       <section className="border-b border-line bg-surface/80">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
           <h2 className="font-display text-2xl font-semibold sm:text-3xl">
-            Пример, который продаёт
+            Тот же пример в таблице
           </h2>
           <p className="mt-3 max-w-3xl text-muted">
-            Доходы {formatRub(ex.incomes[0])} и {formatRub(ex.incomes[1])}. Общие
-            расходы {formatRub(ex.sharedExpenses)}. Пополам — по{" "}
-            {formatRub(ex.halfEach)}. Пропорционально доходам —{" "}
-            {formatRub(ex.proportional[0])} и {formatRub(ex.proportional[1])}.
+            Доходы {formatRub(ex.incomes[0])} и {formatRub(ex.incomes[1])}. Общие{" "}
+            {formatRub(ex.sharedExpenses)}. Переключатель выше меняет только плановые взносы;
+            перевод после факта оплат — отдельная строка.
           </p>
 
           <div className="mt-8 overflow-hidden rounded-2xl border border-line bg-surface">
@@ -130,13 +170,10 @@ export default function BudgetPage() {
               <div className="px-4 py-4 tabular-nums">{formatRub(ex.paidFact[0])}</div>
               <div className="px-4 py-4 tabular-nums">{formatRub(ex.paidFact[1])}</div>
               <div className="px-4 py-4 font-display font-semibold">
-                Анна → Илье {formatRub(ex.transfer)}
+                перевод {formatRub(ex.transfer)}
               </div>
             </div>
           </div>
-          <p className="mt-4 text-sm text-muted">
-            Плановый взнос и взаиморасчёт по факту — разные вещи. Таблица считает обе.
-          </p>
         </div>
       </section>
 
@@ -144,9 +181,6 @@ export default function BudgetPage() {
         <h2 className="font-display text-2xl font-semibold sm:text-3xl">
           Три способа делить общие расходы
         </h2>
-          <p className="mt-3 max-w-2xl text-muted">
-            Не один жёсткий 50/50 — выбор под вашу пару и разные доходы.
-          </p>
         <ul className="mt-8 grid gap-4 md:grid-cols-3">
           {product.splits.map((split) => (
             <li key={split.title} className="rounded-2xl border border-line bg-surface p-6">
@@ -162,16 +196,12 @@ export default function BudgetPage() {
           <h2 className="font-display text-2xl font-semibold sm:text-3xl">Что внутри</h2>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2">
             {product.features.map((feature) => (
-              <li
-                key={feature.title}
-                className="rounded-2xl border border-line bg-surface p-6"
-              >
+              <li key={feature.title} className="rounded-2xl border border-line bg-surface p-6">
                 <h3 className="font-display text-lg font-semibold">{feature.title}</h3>
                 <p className="mt-2 leading-relaxed text-muted">{feature.body}</p>
               </li>
             ))}
           </ul>
-
           <h3 className="mt-12 font-display text-xl font-semibold">В одной покупке</h3>
           <ul className="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {product.includes.map((item) => (
@@ -191,7 +221,7 @@ export default function BudgetPage() {
         <h2 className="font-display text-2xl font-semibold sm:text-3xl">Кому подойдёт</h2>
         <ul className="mt-8 grid gap-3 sm:grid-cols-2">
           {product.audience.map((item) => (
-            <li key={item} className="rounded-2xl border border-line bg-surface px-5 py-4 text-ink">
+            <li key={item} className="rounded-2xl border border-line bg-surface px-5 py-4">
               {item}
             </li>
           ))}
@@ -204,12 +234,7 @@ export default function BudgetPage() {
           <ul className="mt-8 grid gap-6 sm:grid-cols-2">
             {product.shots.map((shot) => (
               <li key={shot.src}>
-                <a
-                  href={shot.src}
-                  className="group block transition hover:-translate-y-0.5"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <a href={shot.src} className="block" target="_blank" rel="noopener noreferrer">
                   <SheetFrame caption={shot.caption}>
                     <Image
                       src={shot.src}
@@ -256,7 +281,7 @@ export default function BudgetPage() {
                 <li>Личная копия только на вашу почту</li>
                 <li>Общей «магазинной» ссылки нет</li>
                 <li>Данные остаются в вашем Google</li>
-                <li>Партнёру доступ открываете вы сами</li>
+                <li>{product.budgetCurrencyNote}</li>
               </ul>
             </div>
             <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
@@ -270,7 +295,7 @@ export default function BudgetPage() {
             </div>
           </div>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <BuyButton source="budget_howto" variant="inverse" />
+            <BuyButton source="seo_budget_howto" variant="inverse" />
             <a
               href={site.supportUrl}
               className="text-sm font-medium text-white/75 hover:text-white"
@@ -278,9 +303,6 @@ export default function BudgetPage() {
             >
               {site.supportLabel}
             </a>
-            <Link href="/privacy/" className="text-sm text-white/55 hover:text-white">
-              Политика конфиденциальности
-            </Link>
           </div>
         </div>
       </section>
@@ -299,10 +321,10 @@ export default function BudgetPage() {
           <div>
             <p className="font-display text-2xl font-semibold">{product.name}</p>
             <p className="mt-1 text-white/80">
-              {formatRub(product.priceRub)} · {product.priceLabel} · без подписки
+              {formatRub(product.priceRub)} · без подписки · личная копия
             </p>
           </div>
-          <BuyButton source="budget_footer" variant="inverse" className="mt-4 sm:mt-0">
+          <BuyButton source="seo_budget_footer" variant="inverse" className="mt-4 sm:mt-0">
             Купить в Telegram
           </BuyButton>
         </div>

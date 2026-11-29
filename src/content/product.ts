@@ -20,11 +20,16 @@ export type ProductShot = {
 export const product = {
   slug: site.productSlug,
   name: site.productName,
+  /** SEO/карточка: название продукта */
   headline: "Бюджет для пары в Google Таблицах",
+  /** Первый экран: вопрос, понятный в любой стране СНГ */
+  heroQuestion: "Как делить общие расходы, если у вас разные доходы?",
   subheadline:
-    "Посчитайте, сколько каждый вносит на общие расходы, и узнайте, кто кому переводит после оплат.",
+    "Считаем доли и отдельный перевод после того, как оба уже оплатили картой. Покупка — 500 ₽; в таблице можно выбрать символ валюты бюджета.",
   priceRub: site.priceRub,
   priceLabel: site.priceLabel,
+  purchaseCurrencyNote: "Оплата на витрине и в боте — в рублях (500 ₽).",
+  budgetCurrencyNote: "В шаблоне можно выбрать символ валюты: ₽, $, €, ₸, ₴.",
   example: {
     incomes: [80_000, 120_000] as const,
     sharedExpenses: 60_000,
