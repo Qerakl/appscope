@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720">
-  <rect width="960" height="720" fill="#E9EEF5"/>
-  <rect x="36" y="36" width="888" height="648" rx="18" fill="#fff" stroke="#C5D0DE"/>
-  <text x="72" y="110" font-family="Arial, sans-serif" font-size="28" fill="#0A7A72" font-weight="700">Операции</text>
-  <rect x="72" y="140" width="816" height="46" rx="10" fill="#10182A"/>
+  <rect width="960" height="720" fill="#F4F4F4"/>
+  <rect x="36" y="36" width="888" height="648" rx="18" fill="#fff" stroke="#D4D4D4"/>
+  <text x="72" y="110" font-family="Arial, sans-serif" font-size="28" fill="#0A0A0A" font-weight="700">Операции</text>
+  <rect x="72" y="140" width="816" height="46" rx="10" fill="#0A0A0A"/>
   <text x="92" y="169" font-family="Arial, sans-serif" font-size="14" fill="#fff">Дата · Тип · Сумма · Категория · Область · Кто</text>
-  <g font-family="Arial, sans-serif" font-size="16" fill="#0C1222">
+  <g font-family="Arial, sans-serif" font-size="16" fill="#0A0A0A">
     <text x="92" y="230">03.11</text><text x="180" y="230">расход</text><text x="300" y="230">4 200 ₽</text><text x="430" y="230">Продукты</text><text x="590" y="230">Общее</text><text x="740" y="230">Анна</text>
     <text x="92" y="280">05.11</text><text x="180" y="280">расход</text><text x="300" y="280">15 800 ₽</text><text x="430" y="280">Жильё</text><text x="590" y="280">Общее</text><text x="740" y="280">Илья</text>
-    <text x="92" y="330">08.11</text><text x="180" y="330">доход</text><text x="300" y="330">80 000 ₽</text><text x="430" y="330">Зарплата</text><text x="590" y="330">Личное 1</text><text x="740" y="330">Анна</text>
+    <text x="88" y="330">08.11</text><text x="180" y="330">доход</text><text x="300" y="330">80 000 ₽</text><text x="430" y="330">Зарплата</text><text x="590" y="330">Личное 1</text><text x="740" y="330">Анна</text>
     <text x="92" y="380">10.11</text><text x="180" y="380">расход</text><text x="300" y="380">2 400 ₽</text><text x="430" y="380">Транспорт</text><text x="590" y="380">Общее</text><text x="740" y="380">Илья</text>
   </g>
 </svg>

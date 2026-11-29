@@ -25,7 +25,7 @@ export default function HomePage() {
           <div className="animate-rise">
             <p className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
               {site.siteName}
-              <span className="text-teal">.</span>
+              <span className="text-muted">.</span>
             </p>
             <h1 className="mt-5 max-w-xl font-display text-3xl font-semibold leading-[1.12] tracking-tight text-ink sm:text-5xl">
               Шаблоны Google Таблиц, которые ведут сами
@@ -67,7 +67,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-teal">
+              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-muted">
                 Первый продукт
               </p>
               <h2 className="mt-2 font-display text-2xl font-semibold sm:text-3xl">
@@ -98,7 +98,7 @@ export default function HomePage() {
               {product.priceRub}&nbsp;₽
             </p>
             <BuyButton source="home_product" />
-            <Link href="/budget/" className="font-medium text-teal hover:underline">
+            <Link href="/budget/" className="font-medium text-ink hover:underline">
               Полная карточка →
             </Link>
           </div>
@@ -108,7 +108,7 @@ export default function HomePage() {
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <div className="flex items-end justify-between gap-4">
           <h2 className="font-display text-2xl font-semibold sm:text-3xl">Из блога</h2>
-          <Link href="/blog/" className="text-sm font-semibold text-teal hover:underline">
+          <Link href="/blog/" className="text-sm font-semibold text-ink hover:underline">
             Все статьи
           </Link>
         </div>
@@ -125,13 +125,13 @@ export default function HomePage() {
                 <p className="text-xs font-semibold uppercase tracking-wide text-muted">
                   {article.readingHint}
                 </p>
-                <h3 className="mt-3 font-display text-lg font-semibold leading-snug group-hover:text-teal-deep">
+                <h3 className="mt-3 font-display text-lg font-semibold leading-snug group-hover:text-ink">
                   {article.title}
                 </h3>
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">
                   {article.description}
                 </p>
-                <span className="mt-4 text-sm font-semibold text-teal">Читать</span>
+                <span className="mt-4 text-sm font-semibold text-ink">Читать</span>
               </Link>
             </li>
           ))}

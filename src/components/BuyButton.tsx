@@ -10,11 +10,11 @@ type Props = {
 
 const variants = {
   primary:
-    "bg-teal text-white hover:bg-teal-deep shadow-lift focus-visible:outline-teal",
+    "bg-ink text-white hover:bg-black shadow-lift focus-visible:outline-ink",
   inverse:
-    "bg-surface text-teal-deep hover:bg-mist shadow-lift focus-visible:outline-surface",
+    "bg-surface text-ink hover:bg-mist shadow-lift focus-visible:outline-surface",
   ghost:
-    "bg-transparent text-ink border border-line hover:border-ink/30 hover:bg-surface/70 focus-visible:outline-teal",
+    "bg-transparent text-ink border border-line hover:border-ink/40 hover:bg-surface/80 focus-visible:outline-ink",
 };
 
 export function BuyButton({

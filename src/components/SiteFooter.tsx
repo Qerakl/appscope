@@ -8,7 +8,7 @@ export function SiteFooter() {
         <div>
           <p className="font-display text-lg font-semibold">
             {site.siteName}
-            <span className="text-teal">.</span>
+            <span className="text-muted">.</span>
           </p>
           <p className="mt-2 max-w-sm text-sm leading-relaxed text-white/65">
             Витрина цифровых шаблонов Google Таблиц. Покупка и личная копия — в

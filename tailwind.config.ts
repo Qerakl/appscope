@@ -9,33 +9,22 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        paper: "#E9EEF5",
-        ink: "#0C1222",
-        muted: "#5A6578",
-        line: "#C5D0DE",
+        paper: "#F4F4F4",
+        ink: "#0A0A0A",
+        muted: "#6B6B6B",
+        line: "#D4D4D4",
         surface: "#FFFFFF",
-        teal: "#0A7A72",
-        "teal-deep": "#065F5A",
-        signal: "#FF4D2E",
-        mist: "#D7E2EF",
-        night: "#10182A",
+        mist: "#EAEAEA",
+        night: "#0A0A0A",
+        accent: "#0A0A0A",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
         display: ["var(--font-display)", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       boxShadow: {
-        lift: "0 16px 40px rgba(12, 18, 34, 0.10)",
-        frame: "0 24px 60px rgba(12, 18, 34, 0.14)",
-      },
-      backgroundImage: {
-        grid: `linear-gradient(to right, rgba(12,18,34,0.045) 1px, transparent 1px),
-               linear-gradient(to bottom, rgba(12,18,34,0.045) 1px, transparent 1px)`,
-        aurora:
-          "radial-gradient(ellipse 70% 55% at 90% -10%, rgba(10,122,114,0.18), transparent 55%), radial-gradient(ellipse 55% 45% at 0% 10%, rgba(255,77,46,0.10), transparent 50%), radial-gradient(ellipse 40% 30% at 50% 100%, rgba(16,24,42,0.06), transparent)",
-      },
-      backgroundSize: {
-        grid: "28px 28px",
+        lift: "0 16px 40px rgba(0, 0, 0, 0.10)",
+        frame: "0 24px 60px rgba(0, 0, 0, 0.14)",
       },
       keyframes: {
         rise: {

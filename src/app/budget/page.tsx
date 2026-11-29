@@ -25,7 +25,7 @@ export default function BudgetPage() {
     <div>
       <section className="mx-auto grid max-w-6xl gap-10 px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-14 lg:grid-cols-[1.02fr_0.98fr] lg:items-center">
         <div className="animate-rise">
-          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-teal">
+          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-muted">
             {product.name}
           </p>
           <h1 className="mt-3 font-display text-3xl font-semibold leading-[1.12] tracking-tight sm:text-4xl lg:text-[2.7rem]">
@@ -44,7 +44,7 @@ export default function BudgetPage() {
             <BuyButton source="budget_hero" className="w-full sm:w-auto" />
             <a
               href={site.demoUrl}
-              className="inline-flex justify-center rounded-xl px-2 py-3 text-base font-semibold text-teal hover:underline"
+              className="inline-flex justify-center rounded-xl px-2 py-3 text-base font-semibold text-ink hover:underline"
               rel="noopener noreferrer"
               target="_blank"
             >
@@ -95,7 +95,7 @@ export default function BudgetPage() {
                 Это доля по правилу, ещё не факт оплат картой.
               </p>
             </div>
-            <div className="rounded-2xl border border-teal/25 bg-teal text-white p-6 shadow-lift">
+            <div className="rounded-2xl border border-ink bg-ink text-white p-6 shadow-lift">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/70">
                 Взаиморасчёт по факту
               </p>
@@ -168,7 +168,7 @@ export default function BudgetPage() {
                 key={step}
                 className="rounded-2xl border border-white/10 bg-white/5 px-4 py-5"
               >
-                <span className="font-display text-sm font-semibold text-teal">
+                <span className="font-display text-sm font-semibold text-ink">
                   0{index + 1}
                 </span>
                 <p className="mt-2 font-medium leading-snug">{step}</p>
@@ -204,7 +204,7 @@ export default function BudgetPage() {
             </div>
           ))}
         </dl>
-        <div className="mt-10 overflow-hidden rounded-3xl bg-teal px-6 py-8 text-white sm:flex sm:items-center sm:justify-between sm:gap-6 sm:px-8">
+        <div className="mt-10 overflow-hidden rounded-3xl bg-ink px-6 py-8 text-white sm:flex sm:items-center sm:justify-between sm:gap-6 sm:px-8">
           <div>
             <p className="font-display text-2xl font-semibold">{product.name}</p>
             <p className="mt-1 text-white/80">

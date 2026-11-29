@@ -1,21 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720" role="img" aria-label="Лист Пара">
-  <rect width="960" height="720" fill="#E9EEF5"/>
-  <rect x="36" y="36" width="888" height="648" rx="18" fill="#fff" stroke="#C5D0DE"/>
-  <rect x="36" y="36" width="888" height="52" rx="18" fill="#D7E2EF"/>
-  <rect x="36" y="70" width="888" height="18" fill="#D7E2EF"/>
-  <circle cx="64" cy="62" r="6" fill="#C5D0DE"/><circle cx="84" cy="62" r="6" fill="#C5D0DE"/><circle cx="104" cy="62" r="6" fill="#C5D0DE"/>
-  <text x="72" y="130" font-family="Arial, sans-serif" font-size="28" fill="#0A7A72" font-weight="700">Пара</text>
-  <text x="72" y="168" font-family="Arial, sans-serif" font-size="17" fill="#5A6578">Деление: пропорционально доходам · ноябрь 2025</text>
-  <rect x="72" y="198" width="380" height="118" rx="14" fill="#E9EEF5"/>
-  <text x="92" y="238" font-family="Arial, sans-serif" font-size="15" fill="#5A6578">Доход Анны</text>
-  <text x="92" y="280" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#0C1222">80 000 ₽</text>
-  <rect x="472" y="198" width="380" height="118" rx="14" fill="#E9EEF5"/>
-  <text x="492" y="238" font-family="Arial, sans-serif" font-size="15" fill="#5A6578">Доход Ильи</text>
-  <text x="492" y="280" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#0C1222">120 000 ₽</text>
-  <rect x="72" y="344" width="780" height="84" rx="14" fill="#FFE8E3"/>
-  <text x="92" y="394" font-family="Arial, sans-serif" font-size="20" fill="#0C1222">Общие 60 000 ₽ · план: Анна 24 000 · Илья 36 000</text>
-  <rect x="72" y="452" width="780" height="150" rx="14" fill="#0A7A72"/>
-  <text x="92" y="502" font-family="Arial, sans-serif" font-size="17" fill="#D7E2EF" font-weight="700">Факт оплат</text>
+  <rect width="960" height="720" fill="#F4F4F4"/>
+  <rect x="36" y="36" width="888" height="648" rx="18" fill="#fff" stroke="#D4D4D4"/>
+  <rect x="36" y="36" width="888" height="52" fill="#EAEAEA"/>
+  <rect x="36" y="70" width="888" height="18" fill="#EAEAEA"/>
+  <circle cx="64" cy="62" r="6" fill="#B0B0B0"/><circle cx="84" cy="62" r="6" fill="#B0B0B0"/><circle cx="104" cy="62" r="6" fill="#B0B0B0"/>
+  <text x="72" y="130" font-family="Arial, sans-serif" font-size="28" fill="#0A0A0A" font-weight="700">Пара</text>
+  <text x="72" y="168" font-family="Arial, sans-serif" font-size="17" fill="#6B6B6B">Деление: пропорционально доходам · ноябрь 2025</text>
+  <rect x="72" y="198" width="380" height="118" rx="14" fill="#F4F4F4"/>
+  <text x="92" y="238" font-family="Arial, sans-serif" font-size="15" fill="#6B6B6B">Доход Анны</text>
+  <text x="92" y="280" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#0A0A0A">80 000 ₽</text>
+  <rect x="472" y="198" width="380" height="118" rx="14" fill="#F4F4F4"/>
+  <text x="492" y="238" font-family="Arial, sans-serif" font-size="15" fill="#6B6B6B">Доход Ильи</text>
+  <text x="492" y="280" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#0A0A0A">120 000 ₽</text>
+  <rect x="72" y="344" width="780" height="84" rx="14" fill="#EAEAEA"/>
+  <text x="92" y="394" font-family="Arial, sans-serif" font-size="20" fill="#0A0A0A">Общие 60 000 ₽ · план: Анна 24 000 · Илья 36 000</text>
+  <rect x="72" y="452" width="780" height="150" rx="14" fill="#0A0A0A"/>
+  <text x="92" y="502" font-family="Arial, sans-serif" font-size="17" fill="#B0B0B0" font-weight="700">Факт оплат</text>
   <text x="92" y="542" font-family="Arial, sans-serif" font-size="20" fill="#fff">Анна 20 000 ₽ · Илья 40 000 ₽</text>
   <text x="92" y="582" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#fff">Итог: Анна переводит Илье 4 000 ₽</text>
 </svg>

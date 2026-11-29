@@ -37,7 +37,7 @@ export default function BlogIndexPage() {
               <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">
                 {article.description}
               </p>
-              <span className="mt-5 text-sm font-semibold text-teal">Читать</span>
+              <span className="mt-5 text-sm font-semibold text-ink">Читать</span>
             </Link>
           </li>
         ))}

@@ -60,7 +60,7 @@ export default async function ArticlePage({ params }: Props) {
           <BuyButton source={`blog_${article.slug}`} />
           <Link
             href="/budget/"
-            className="inline-flex items-center px-2 py-2 text-sm font-semibold text-teal hover:underline"
+            className="inline-flex items-center px-2 py-2 text-sm font-semibold text-ink hover:underline"
           >
             Карточка шаблона
           </Link>
@@ -75,7 +75,7 @@ export default async function ArticlePage({ params }: Props) {
               <li key={item.slug}>
                 <Link
                   href={`/blog/${item.slug}/`}
-                  className="font-semibold text-teal hover:underline"
+                  className="font-semibold text-ink hover:underline"
                 >
                   {item.title}
                 </Link>

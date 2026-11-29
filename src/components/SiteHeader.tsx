@@ -16,7 +16,7 @@ export function SiteHeader() {
           className="font-display text-lg font-semibold tracking-tight text-ink sm:text-xl"
         >
           {site.siteName}
-          <span className="text-teal">.</span>
+          <span className="text-muted">.</span>
         </Link>
         <nav aria-label="Основное" className="flex items-center gap-4 sm:gap-6">
           {links.map((link) => (

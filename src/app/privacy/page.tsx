@@ -25,7 +25,7 @@ export default function PrivacyPage() {
           <p className="mt-2">
             Сайт {site.domain} — публичная витрина цифровых шаблонов. Оператор
             сайта — владелец домена appscope.ru. Контакт поддержки:{" "}
-            <a href={site.supportUrl} className="text-teal hover:underline" rel="noopener noreferrer">
+            <a href={site.supportUrl} className="text-ink hover:underline" rel="noopener noreferrer">
               {site.supportLabel}
             </a>
             .
@@ -93,7 +93,7 @@ export default function PrivacyPage() {
           <h2 className="font-display text-xl font-semibold text-ink">6. Контакт</h2>
           <p className="mt-2">
             Вопросы по персональным данным:{" "}
-            <a href={site.supportUrl} className="text-teal hover:underline" rel="noopener noreferrer">
+            <a href={site.supportUrl} className="text-ink hover:underline" rel="noopener noreferrer">
               {site.supportUrl}
             </a>
             .

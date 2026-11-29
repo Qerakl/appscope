@@ -17,7 +17,7 @@ export function Markdown({ source }: Props) {
           return (
             <a
               href={href}
-              className="font-medium text-teal underline-offset-4 hover:underline"
+              className="font-medium text-ink underline underline-offset-4 decoration-ink/40 hover:decoration-ink"
               {...(internal
                 ? {}
                 : { rel: "noopener noreferrer", target: "_blank" })}
