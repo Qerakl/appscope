@@ -11,10 +11,17 @@ html {
 }
 
 body {
-  @apply bg-paper text-ink antialiased;
-  background-image: theme("backgroundImage.aurora"), theme("backgroundImage.grid");
-  background-size: auto, theme("backgroundSize.grid");
   min-height: 100vh;
+  color: #0c1222;
+  background-color: #e9eef5;
+  background-image:
+    radial-gradient(ellipse 70% 55% at 90% -10%, rgba(10, 122, 114, 0.18), transparent 55%),
+    radial-gradient(ellipse 55% 45% at 0% 10%, rgba(255, 77, 46, 0.1), transparent 50%),
+    radial-gradient(ellipse 40% 30% at 50% 100%, rgba(16, 24, 42, 0.06), transparent),
+    linear-gradient(to right, rgba(12, 18, 34, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(12, 18, 34, 0.045) 1px, transparent 1px);
+  background-size: auto, auto, auto, 28px 28px, 28px 28px;
+  -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
@@ -38,16 +45,26 @@ body {
   }
 }
 
-@layer components {
-  .sheet-chrome {
-    @apply overflow-hidden rounded-2xl border border-line bg-surface shadow-frame;
-  }
+.sheet-chrome {
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid #c5d0de;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(12, 18, 34, 0.14);
+}
 
-  .sheet-chrome__bar {
-    @apply flex items-center gap-2 border-b border-line bg-mist/70 px-4 py-2.5;
-  }
+.sheet-chrome__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid #c5d0de;
+  background: rgba(215, 226, 239, 0.7);
+  padding: 0.625rem 1rem;
+}
 
-  .sheet-chrome__dot {
-    @apply h-2.5 w-2.5 rounded-sm bg-line;
-  }
+.sheet-chrome__dot {
+  height: 0.625rem;
+  width: 0.625rem;
+  border-radius: 0.125rem;
+  background: #c5d0de;
 }
