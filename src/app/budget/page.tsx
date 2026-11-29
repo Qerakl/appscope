@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { BuyButton } from "@/components/BuyButton";
 import { SheetFrame } from "@/components/SheetFrame";
+import { StickyBuyBar } from "@/components/StickyBuyBar";
+import { TrustStrip } from "@/components/TrustStrip";
 import { site } from "@/config/site";
 import { product } from "@/content/product";
 import { buildMetadata } from "@/lib/seo";
@@ -22,8 +24,8 @@ export default function BudgetPage() {
   const hero = product.shots[0];
 
   return (
-    <div>
-      <section className="mx-auto grid max-w-6xl gap-10 px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-14 lg:grid-cols-[1.02fr_0.98fr] lg:items-center">
+    <div className="pb-24 md:pb-0">
+      <section className="mx-auto grid max-w-6xl gap-10 px-4 pb-10 pt-10 sm:px-6 sm:pb-14 sm:pt-14 lg:grid-cols-[1.02fr_0.98fr] lg:items-center">
         <div className="animate-rise">
           <p className="text-sm font-semibold uppercase tracking-[0.14em] text-muted">
             {product.name}
@@ -44,16 +46,16 @@ export default function BudgetPage() {
             <BuyButton source="budget_hero" className="w-full sm:w-auto" />
             <a
               href={site.demoUrl}
-              className="inline-flex justify-center rounded-xl px-2 py-3 text-base font-semibold text-ink hover:underline"
+              className="inline-flex justify-center rounded-xl px-2 py-3 text-base font-semibold text-ink underline-offset-4 hover:underline"
               rel="noopener noreferrer"
               target="_blank"
             >
               Посмотреть демо
             </a>
           </div>
-          <p className="mt-4 text-sm text-muted">
-            После оплаты укажете Google-почту — откроем доступ к личной копии.
-          </p>
+          <div className="mt-6">
+            <TrustStrip />
+          </div>
         </div>
 
         <div className="animate-rise-delay order-first lg:order-none">
@@ -70,7 +72,29 @@ export default function BudgetPage() {
         </div>
       </section>
 
-      <section className="border-y border-line bg-surface/80">
+      <section className="border-y border-line bg-surface">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+          <h2 className="font-display text-2xl font-semibold sm:text-3xl">
+            Когда деньги вдвоём превращаются в спор
+          </h2>
+          <p className="mt-3 max-w-2xl text-muted">
+            Сначала вопросы, которые портят вечер. Потом одна таблица с цифрами —
+            на русском, с личным доступом после оплаты.
+          </p>
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+            {product.pains.map((pain) => (
+              <li
+                key={pain}
+                className="rounded-2xl border border-line bg-paper px-5 py-4 font-display text-lg font-medium"
+              >
+                {pain}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="border-b border-line bg-surface/80">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
           <h2 className="font-display text-2xl font-semibold sm:text-3xl">
             Пример, который продаёт
@@ -82,99 +106,169 @@ export default function BudgetPage() {
             {formatRub(ex.proportional[0])} и {formatRub(ex.proportional[1])}.
           </p>
 
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
-            <div className="rounded-2xl border border-line bg-paper p-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
-                Плановый взнос 50/50
-              </p>
-              <p className="mt-3 text-lg text-ink">
-                Каждый должен внести по{" "}
-                <span className="font-display font-semibold">{formatRub(ex.halfEach)}</span>.
-              </p>
-              <p className="mt-3 text-sm text-muted">
-                Это доля по правилу, ещё не факт оплат картой.
-              </p>
+          <div className="mt-8 overflow-hidden rounded-2xl border border-line bg-surface">
+            <div className="grid border-b border-line text-sm font-semibold sm:grid-cols-4">
+              <div className="bg-mist/70 px-4 py-3">Сценарий</div>
+              <div className="bg-mist/70 px-4 py-3">Анна</div>
+              <div className="bg-mist/70 px-4 py-3">Илья</div>
+              <div className="bg-mist/70 px-4 py-3">Итог</div>
             </div>
-            <div className="rounded-2xl border border-ink bg-ink text-white p-6 shadow-lift">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/70">
-                Взаиморасчёт по факту
-              </p>
-              <p className="mt-3 text-lg">
-                Оплатили {formatRub(ex.paidFact[0])} и {formatRub(ex.paidFact[1])} —
-                первый переводит второму{" "}
-                <span className="font-display font-semibold">{formatRub(ex.transfer)}</span>.
-              </p>
-              <p className="mt-3 text-sm text-white/75">
-                Таблица показывает разницу между планом и тем, кто реально платил.
-              </p>
+            <div className="grid text-sm sm:grid-cols-4">
+              <div className="border-b border-line px-4 py-3 text-muted">План 50/50</div>
+              <div className="border-b border-line px-4 py-3 tabular-nums">{formatRub(ex.halfEach)}</div>
+              <div className="border-b border-line px-4 py-3 tabular-nums">{formatRub(ex.halfEach)}</div>
+              <div className="border-b border-line px-4 py-3">равные взносы</div>
+            </div>
+            <div className="grid text-sm sm:grid-cols-4">
+              <div className="border-b border-line px-4 py-3 text-muted">План по доходам</div>
+              <div className="border-b border-line px-4 py-3 tabular-nums">{formatRub(ex.proportional[0])}</div>
+              <div className="border-b border-line px-4 py-3 tabular-nums">{formatRub(ex.proportional[1])}</div>
+              <div className="border-b border-line px-4 py-3">40% / 60%</div>
+            </div>
+            <div className="grid bg-ink text-sm text-white sm:grid-cols-4">
+              <div className="px-4 py-4">Факт оплат → расчёт</div>
+              <div className="px-4 py-4 tabular-nums">{formatRub(ex.paidFact[0])}</div>
+              <div className="px-4 py-4 tabular-nums">{formatRub(ex.paidFact[1])}</div>
+              <div className="px-4 py-4 font-display font-semibold">
+                Анна → Илье {formatRub(ex.transfer)}
+              </div>
             </div>
           </div>
+          <p className="mt-4 text-sm text-muted">
+            Плановый взнос и взаиморасчёт по факту — разные вещи. Таблица считает обе.
+          </p>
         </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <h2 className="font-display text-2xl font-semibold sm:text-3xl">Что внутри</h2>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-          {product.features.map((feature) => (
-            <li
-              key={feature.title}
-              className="rounded-2xl border border-line bg-surface p-6 transition hover:shadow-lift"
-            >
-              <h3 className="font-display text-lg font-semibold">{feature.title}</h3>
-              <p className="mt-2 leading-relaxed text-muted">{feature.body}</p>
+        <h2 className="font-display text-2xl font-semibold sm:text-3xl">
+          Три способа делить общие расходы
+        </h2>
+          <p className="mt-3 max-w-2xl text-muted">
+            Не один жёсткий 50/50 — выбор под вашу пару и разные доходы.
+          </p>
+        <ul className="mt-8 grid gap-4 md:grid-cols-3">
+          {product.splits.map((split) => (
+            <li key={split.title} className="rounded-2xl border border-line bg-surface p-6">
+              <h3 className="font-display text-xl font-semibold">{split.title}</h3>
+              <p className="mt-3 leading-relaxed text-muted">{split.body}</p>
             </li>
           ))}
         </ul>
-
-        <h3 className="mt-14 font-display text-xl font-semibold sm:text-2xl">Скриншоты</h3>
-        <ul className="mt-6 grid gap-6 sm:grid-cols-2">
-          {product.shots.map((shot) => (
-            <li key={shot.src}>
-              <a
-                href={shot.src}
-                className="group block transition hover:-translate-y-0.5"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <SheetFrame caption={shot.caption} className="transition group-hover:shadow-frame">
-                  <Image
-                    src={shot.src}
-                    alt={shot.alt}
-                    width={800}
-                    height={600}
-                    className="h-auto w-full"
-                  />
-                </SheetFrame>
-              </a>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-3 text-xs text-muted">
-          На кадрах вымышленные данные демо (Анна / Илья). Перед выкладкой замените
-          SVG на WebP-скрины живой таблицы.
-        </p>
       </section>
 
-      <section id="kak-poluchit" className="border-y border-line bg-night text-white">
+      <section className="border-y border-line bg-paper">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+          <h2 className="font-display text-2xl font-semibold sm:text-3xl">Что внутри</h2>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+            {product.features.map((feature) => (
+              <li
+                key={feature.title}
+                className="rounded-2xl border border-line bg-surface p-6"
+              >
+                <h3 className="font-display text-lg font-semibold">{feature.title}</h3>
+                <p className="mt-2 leading-relaxed text-muted">{feature.body}</p>
+              </li>
+            ))}
+          </ul>
+
+          <h3 className="mt-12 font-display text-xl font-semibold">В одной покупке</h3>
+          <ul className="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {product.includes.map((item) => (
+              <li
+                key={item}
+                className="flex items-start gap-3 rounded-xl border border-line bg-surface px-4 py-3 text-sm"
+              >
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-ink" aria-hidden />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+        <h2 className="font-display text-2xl font-semibold sm:text-3xl">Кому подойдёт</h2>
+        <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+          {product.audience.map((item) => (
+            <li key={item} className="rounded-2xl border border-line bg-surface px-5 py-4 text-ink">
+              {item}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="border-y border-line bg-surface">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+          <h2 className="font-display text-2xl font-semibold sm:text-3xl">Скриншоты</h2>
+          <ul className="mt-8 grid gap-6 sm:grid-cols-2">
+            {product.shots.map((shot) => (
+              <li key={shot.src}>
+                <a
+                  href={shot.src}
+                  className="group block transition hover:-translate-y-0.5"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <SheetFrame caption={shot.caption}>
+                    <Image
+                      src={shot.src}
+                      alt={shot.alt}
+                      width={800}
+                      height={600}
+                      className="h-auto w-full"
+                    />
+                  </SheetFrame>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id="kak-poluchit" className="border-b border-line bg-night text-white">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
           <h2 className="font-display text-2xl font-semibold sm:text-3xl">Как получить</h2>
           <p className="mt-3 max-w-3xl text-lg text-white/75">
             Откройте бота → оплатите {product.priceRub}&nbsp;₽ → укажите Google-почту →
             получите доступ к личной копии.
           </p>
+          <div className="mt-5">
+            <TrustStrip tone="dark" />
+          </div>
           <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {product.steps.map((step, index) => (
               <li
                 key={step}
                 className="rounded-2xl border border-white/10 bg-white/5 px-4 py-5"
               >
-                <span className="font-display text-sm font-semibold text-ink">
+                <span className="font-display text-sm font-semibold text-white/55">
                   0{index + 1}
                 </span>
                 <p className="mt-2 font-medium leading-snug">{step}</p>
               </li>
             ))}
           </ol>
+          <div className="mt-8 grid gap-4 lg:grid-cols-2">
+            <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
+              <h3 className="font-display text-lg font-semibold">У нас</h3>
+              <ul className="mt-3 space-y-2 text-sm text-white/75">
+                <li>Личная копия только на вашу почту</li>
+                <li>Общей «магазинной» ссылки нет</li>
+                <li>Данные остаются в вашем Google</li>
+                <li>Партнёру доступ открываете вы сами</li>
+              </ul>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
+              <h3 className="font-display text-lg font-semibold">Частый слабый вариант</h3>
+              <ul className="mt-3 space-y-2 text-sm text-white/75">
+                <li>Одна /copy на всех покупателей</li>
+                <li>Ссылку легко переслать бесплатно</li>
+                <li>Или банк-приложения с логинами</li>
+                <li>Или подписка вместо разовой оплаты</li>
+              </ul>
+            </div>
+          </div>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <BuyButton source="budget_howto" variant="inverse" />
             <a
@@ -193,12 +287,9 @@ export default function BudgetPage() {
 
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
         <h2 className="font-display text-2xl font-semibold sm:text-3xl">Вопросы</h2>
-        <dl className="mt-8 space-y-3">
+        <dl className="mt-8 divide-y divide-line rounded-2xl border border-line bg-surface">
           {product.faqs.map((faq) => (
-            <div
-              key={faq.question}
-              className="rounded-2xl border border-line bg-surface px-5 py-4"
-            >
+            <div key={faq.question} className="px-5 py-4">
               <dt className="font-semibold">{faq.question}</dt>
               <dd className="mt-2 leading-relaxed text-muted">{faq.answer}</dd>
             </div>
@@ -208,7 +299,7 @@ export default function BudgetPage() {
           <div>
             <p className="font-display text-2xl font-semibold">{product.name}</p>
             <p className="mt-1 text-white/80">
-              {formatRub(product.priceRub)} · {product.priceLabel}
+              {formatRub(product.priceRub)} · {product.priceLabel} · без подписки
             </p>
           </div>
           <BuyButton source="budget_footer" variant="inverse" className="mt-4 sm:mt-0">
@@ -216,6 +307,8 @@ export default function BudgetPage() {
           </BuyButton>
         </div>
       </section>
+
+      <StickyBuyBar />
     </div>
   );
 }
