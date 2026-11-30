@@ -31,7 +31,7 @@ const rawConfig = {
   priceRub: 500,
   priceLabel: "Разовая оплата",
   // TODO перед выкладкой: реальный бот
-  telegramBotUrl: "https://t.me/appscope_budget_bot",
+  telegramBotUrl: "https://t.me/tableprime_bot",
   // TODO перед выкладкой: публичное демо (только просмотр)
   demoUrl:
     "https://docs.google.com/spreadsheets/d/REPLACE_DEMO_ID/edit?usp=sharing",
