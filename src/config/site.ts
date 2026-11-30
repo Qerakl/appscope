@@ -11,6 +11,8 @@ const publicConfigSchema = z.object({
   productName: z.string().min(1),
   productSlug: z.string().min(1),
   priceRub: z.number().int().positive(),
+  /** Зачёркнутая «старая» цена на витрине (якорь сравнения). */
+  priceOldRub: z.number().int().positive(),
   priceLabel: z.string().min(1),
   telegramBotUrl: z.string().url(),
   demoUrl: z.string().url(),
@@ -28,7 +30,8 @@ const rawConfig = {
   locale: "ru" as const,
   productName: "Бюджет по полочкам",
   productSlug: "budget",
-  priceRub: 500,
+  priceRub: 499,
+  priceOldRub: 1500,
   priceLabel: "Разовая оплата",
   // TODO перед выкладкой: реальный бот
   telegramBotUrl: "https://t.me/tableprime_bot",

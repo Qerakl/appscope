@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BuyButton } from "@/components/BuyButton";
+import { PriceTag } from "@/components/PriceTag";
 import { SheetFrame } from "@/components/SheetFrame";
 import { SplitDemo } from "@/components/SplitDemo";
 import { StickyBuyBar } from "@/components/StickyBuyBar";
@@ -12,7 +13,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Как делить общие расходы при разных доходах — Бюджет по полочкам",
   description:
-    "Google Таблица для пары за 500 ₽: доли 24 000 и 36 000 ₽, перевод 4 000 ₽ после оплат. Личная копия на вашу почту через Telegram.",
+    "Google Таблица для пары за 499 ₽ (вместо 1 500 ₽): доли 24 000 и 36 000 ₽, перевод 4 000 ₽ после оплат. Личная копия на вашу почту через Telegram.",
   path: "/budget/",
 });
 
@@ -60,11 +61,9 @@ export default function BudgetPage() {
           </div>
 
           <div className="mt-6 flex flex-wrap items-end gap-x-4 gap-y-2">
-            <p className="font-display text-4xl font-semibold tabular-nums">
-              {formatRub(product.priceRub)}
-            </p>
+            <PriceTag size="lg" />
             <p className="pb-1 text-sm font-medium text-muted">
-              {product.priceLabel} · {product.purchaseCurrencyNote}
+              {product.priceLabel} · без подписки
             </p>
           </div>
 
@@ -286,7 +285,9 @@ export default function BudgetPage() {
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
           <h2 className="font-display text-2xl font-semibold sm:text-3xl">Как получить</h2>
           <p className="mt-3 max-w-3xl text-lg text-white/75">
-            Откройте бота → оплатите {product.priceRub}&nbsp;₽ → укажите Google-почту →
+            Откройте бота → оплатите{" "}
+            <span className="text-white/45 line-through">{product.priceOldRub}&nbsp;₽</span>{" "}
+            {product.priceRub}&nbsp;₽ → укажите Google-почту →
             получите доступ к личной копии.
           </p>
           <div className="mt-5">
@@ -351,8 +352,9 @@ export default function BudgetPage() {
         <div className="mt-10 overflow-hidden rounded-3xl bg-ink px-6 py-8 text-white sm:flex sm:items-center sm:justify-between sm:gap-6 sm:px-8">
           <div>
             <p className="font-display text-2xl font-semibold">{product.name}</p>
-            <p className="mt-1 text-white/80">
-              {formatRub(product.priceRub)} · без подписки · личная копия
+            <p className="mt-1 flex flex-wrap items-baseline gap-2 text-white/80">
+              <PriceTag size="sm" tone="dark" />
+              <span>· без подписки · личная копия</span>
             </p>
           </div>
           <BuyButton source="seo_budget_footer" variant="inverse" className="mt-4 sm:mt-0" />

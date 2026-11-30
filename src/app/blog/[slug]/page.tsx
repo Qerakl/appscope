@@ -54,7 +54,8 @@ export default async function ArticlePage({ params }: Props) {
           Готовый шаблон под этот сценарий
         </p>
         <p className="mt-2 text-muted">
-          «Бюджет по полочкам» — 500&nbsp;₽, выдача личной копии в Telegram.
+          «Бюджет по полочкам» — <span className="line-through text-muted">1&nbsp;500&nbsp;₽</span>{" "}
+          499&nbsp;₽, выдача личной копии в Telegram.
         </p>
         <div className="mt-4 flex flex-wrap gap-3">
           <BuyButton source={`blog_${article.slug}`} />

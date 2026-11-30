@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BuyButton } from "@/components/BuyButton";
+import { PriceTag } from "@/components/PriceTag";
 import { SheetFrame } from "@/components/SheetFrame";
 import { TrustStrip } from "@/components/TrustStrip";
 import { site } from "@/config/site";
@@ -11,7 +12,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: `${site.siteName} — шаблоны Google Таблиц`,
   description:
-    "Как делить общие расходы при разных доходах. «Бюджет по полочкам» — 500 ₽, личная копия в Google Таблицах через Telegram.",
+    "Как делить общие расходы при разных доходах. «Бюджет по полочкам» — 499 ₽ вместо 1 500 ₽, личная копия в Google Таблицах через Telegram.",
   path: "/",
 });
 
@@ -37,8 +38,13 @@ export default function HomePage() {
               {product.heroQuestion}
             </h1>
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-muted">
-              {product.name}: доли по доходам и перевод после оплат.{" "}
-              {formatRub(product.priceRub)} разово · личная копия на Google-почту.
+              {product.name}: доли по доходам и перевод после оплат. Разово{" "}
+              <span className="whitespace-nowrap">
+                <span className="text-muted/80 line-through">{formatRub(product.priceOldRub)}</span>
+                {" "}
+                <span className="font-semibold text-ink">{formatRub(product.priceRub)}</span>
+              </span>
+              {" "}· личная копия на Google-почту.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-3">
@@ -113,9 +119,7 @@ export default function HomePage() {
               </h2>
               <p className="mt-3 text-muted">{product.subheadline}</p>
             </div>
-            <p className="font-display text-4xl font-semibold tabular-nums">
-              {formatRub(product.priceRub)}
-            </p>
+            <PriceTag size="lg" />
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
             <BuyButton source="seo_home_product" />

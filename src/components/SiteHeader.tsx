@@ -32,7 +32,7 @@ export function SiteHeader() {
             source="seo_header"
             className="hidden px-4 py-2.5 text-sm sm:inline-flex"
           >
-            Купить · {site.priceRub} ₽
+            Купить · {site.priceRub}&nbsp;₽
           </BuyButton>
         </nav>
       </div>
